@@ -450,6 +450,13 @@
       <div class="step">
         <span class="step-badge">4</span>
         <div class="step-content">
+          <strong>透過 UI 新增 KNX 整合（連線設定）</strong>
+          <span>前往 <em>設定 → 裝置與服務 → 新增整合</em>，搜尋「KNX」並依指示輸入 Gateway IP 與連線方式（Tunneling / Routing）。此步驟僅需執行一次。</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-badge">5</span>
+        <div class="step-content">
           <strong>將 YAML 設定寫入 configuration.yaml</strong>
           <span>將 AI 助手產生的 YAML 設定，貼入 Home Assistant 的 <code>configuration.yaml</code> 檔案中。
             建議使用 <a href="https://github.com/junkfix/config-editor" target="_blank">Config Editor</a> 或
@@ -458,14 +465,14 @@
         </div>
       </div>
       <div class="step">
-        <span class="step-badge">5</span>
+        <span class="step-badge">6</span>
         <div class="step-content">
           <strong>重新啟動 Home Assistant</strong>
           <span>儲存設定後，需要重新啟動 Home Assistant 以載入新的 KNX 設定。請使用下方的重啟按鈕或至 <em>設定 → 系統 → 重新啟動</em>。</span>
         </div>
       </div>
       <div class="step">
-        <span class="step-badge">6</span>
+        <span class="step-badge">7</span>
         <div class="step-content">
           <strong>驗證裝置與實體</strong>
           <span>重啟後，前往 <em>設定 → 裝置與服務 → KNX</em> 確認裝置已正確載入。您也可以在 <em>開發者工具 → 狀態</em> 中查看新建立的實體狀態。</span>
@@ -476,19 +483,33 @@
     <p style="margin-top: 12px;">
       <strong>YAML 設定範例（以 KNX 燈具為例）：</strong>
     </p>
+    <div class="warning-box">
+      <p class="warning-title">💡 注意：連線設定需透過 UI</p>
+      <p>
+        在新版 Home Assistant 中，KNX 的連線設定（Tunneling / Routing）需透過
+        <em>設定 → 裝置與服務 → 新增整合 → KNX</em> 介面完成。<br />
+        YAML 僅用於定義裝置與實體，連線參數不再寫在 <code>configuration.yaml</code> 中。
+      </p>
+    </div>
     <div class="code-block">
+# configuration.yaml — 僅定義裝置（連線透過 UI 設定）<br />
 knx:<br />
-&nbsp;&nbsp;tunneling:<br />
-&nbsp;&nbsp;&nbsp;&nbsp;host: "192.168.1.100"<br />
-&nbsp;&nbsp;&nbsp;&nbsp;port: 3671<br />
-&nbsp;&nbsp;&nbsp;&nbsp;local_ip: "192.168.1.50"<br />
-<br />
 &nbsp;&nbsp;light:<br />
 &nbsp;&nbsp;&nbsp;&nbsp;- name: "客廳主燈"<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address: "1/0/1"<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state_address: "1/0/2"<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;brightness_address: "1/0/3"<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;brightness_state_address: "1/0/4"<br />
+<br />
+&nbsp;&nbsp;switch:<br />
+&nbsp;&nbsp;&nbsp;&nbsp;- name: "玄關開關"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address: "2/0/1"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state_address: "2/0/2"<br />
+<br />
+&nbsp;&nbsp;sensor:<br />
+&nbsp;&nbsp;&nbsp;&nbsp;- name: "室內溫度"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state_address: "3/0/1"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type: "temperature"<br />
     </div>
 
     <div class="success-box">

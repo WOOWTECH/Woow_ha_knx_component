@@ -4,6 +4,7 @@ import logging
 import os
 
 from homeassistant.components import frontend
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
@@ -23,10 +24,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Register the frontend panel files
     panel_dir = os.path.join(os.path.dirname(__file__), "frontend")
-    hass.http.register_static_path(
-        f"/{DOMAIN}/frontend",
-        panel_dir,
-        cache_headers=False,
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(f"/{DOMAIN}/frontend", panel_dir, cache_headers=False)]
     )
 
     # Register sidebar panel
