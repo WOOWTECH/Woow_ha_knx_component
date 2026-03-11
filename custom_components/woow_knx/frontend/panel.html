@@ -290,52 +290,6 @@
       margin: 32px 0;
     }
 
-    .tools-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 16px;
-      }
-      .header h1 {
-        font-size: 22px;
-      }
-      .tools-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tool-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.2s ease;
-      display: block;
-    }
-
-    .tool-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .tool-card strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    .tool-card span {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
     .code-block {
       background: #263238;
       color: #eeffff;
@@ -365,6 +319,192 @@
     .success-box p {
       color: var(--text) !important;
       font-size: 14px;
+    }
+
+    /* ============================================
+       YAML Editor Section
+       ============================================ */
+    .editor-section {
+      border: 2px solid #00bcd4;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .editor-header {
+      background: linear-gradient(135deg, #00bcd4, #0097a7);
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-header .ws-badge {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ws-badge.connected {
+      background: rgba(76,175,80,0.25);
+      color: #a5d6a7;
+    }
+
+    .ws-badge.disconnected {
+      background: rgba(244,67,54,0.25);
+      color: #ef9a9a;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .editor-toolbar select {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .editor-toolbar button {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .editor-toolbar button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .editor-textarea {
+      display: block;
+      width: 100%;
+      min-height: 400px;
+      padding: 16px;
+      background: #1a2328;
+      color: #d4d4d4;
+      border: none;
+      font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+    }
+
+    .editor-textarea::placeholder {
+      color: #546e72;
+    }
+
+    .editor-textarea:focus {
+      box-shadow: inset 0 0 0 2px rgba(0,188,212,0.3);
+    }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editor-status {
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .editor-footer-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-editor {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-editor:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-save {
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: none;
+      background: var(--success);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-save:hover {
+      background: #388e3c;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+      .header h1 {
+        font-size: 22px;
+      }
+      .editor-toolbar {
+        gap: 6px;
+      }
+      .editor-textarea {
+        min-height: 300px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -457,11 +597,9 @@
       <div class="step">
         <span class="step-badge">5</span>
         <div class="step-content">
-          <strong>將 YAML 設定寫入 configuration.yaml</strong>
-          <span>將 AI 助手產生的 YAML 設定，貼入 Home Assistant 的 <code>configuration.yaml</code> 檔案中。
-            建議使用 <a href="https://github.com/junkfix/config-editor" target="_blank">Config Editor</a> 或
-            <a href="https://github.com/junkfix/config-editor-card" target="_blank">Config Editor Card</a>
-            在 HA 介面中直接編輯設定檔。</span>
+          <strong>使用下方編輯器寫入 YAML 設定</strong>
+          <span>將 AI 助手產生的 YAML 設定，透過下方的<strong>內建 YAML 編輯器</strong>直接編輯
+            <code>configuration.yaml</code> 或其他設定檔，無需額外安裝任何套件。</span>
         </div>
       </div>
       <div class="step">
@@ -522,22 +660,34 @@ knx:<br />
 
   <hr class="divider" />
 
-  <!-- Section 4: Config Editor Tools -->
-  <div class="card">
-    <h2><span class="icon">🛠️</span> 推薦工具：Config Editor</h2>
-    <p>
-      如果您想直接在 Home Assistant 介面中編輯 <code>configuration.yaml</code>，
-      可以安裝以下社群套件。安裝後不需要使用 File Editor 也能編輯設定檔：
-    </p>
-    <div class="tools-grid">
-      <a class="tool-card" href="https://github.com/junkfix/config-editor" target="_blank" rel="noopener">
-        <strong>Config Editor（後端整合）</strong>
-        <span>提供 WebSocket API，讓前端可以讀取與寫入設定檔案。需先安裝此後端元件。</span>
-      </a>
-      <a class="tool-card" href="https://github.com/junkfix/config-editor-card" target="_blank" rel="noopener">
-        <strong>Config Editor Card（前端卡片）</strong>
-        <span>在 Lovelace 儀表板中提供設定檔編輯介面，支援多種檔案格式與語法高亮。</span>
-      </a>
+  <!-- Section 4: Built-in YAML Editor -->
+  <div class="editor-section" id="editorSection">
+    <div class="editor-header">
+      ✏️ YAML 設定檔編輯器
+      <span class="ws-badge disconnected" id="wsStatus">● 未連線</span>
+    </div>
+    <div class="editor-toolbar">
+      <select id="fileSelect" onchange="loadSelectedFile()">
+        <option value="">-- 選擇檔案 --</option>
+      </select>
+      <button onclick="refreshFileList()" title="重新整理檔案清單">🔄 重新整理</button>
+      <button onclick="changeFontSize(-1)" title="縮小字體">A-</button>
+      <button onclick="changeFontSize(1)" title="放大字體">A+</button>
+    </div>
+    <textarea
+      id="editorArea"
+      class="editor-textarea"
+      placeholder="選擇上方檔案開始編輯，或直接貼上 AI 產出的 YAML 設定..."
+      spellcheck="false"
+    ></textarea>
+    <div class="editor-footer">
+      <span class="editor-status" id="editorStatus">準備就緒</span>
+      <div class="editor-footer-buttons">
+        <button class="btn-editor" onclick="newFile()">+ 新增檔案</button>
+        <button class="btn-save" id="saveBtn" onclick="saveFile()" disabled>
+          💾 儲存
+        </button>
+      </div>
     </div>
   </div>
 
@@ -589,36 +739,407 @@ knx:<br />
 
   <!-- Footer -->
   <div style="text-align: center; margin-top: 32px; color: var(--text-secondary); font-size: 12px;">
-    <p>Woow KNX Setup Guide v1.0.0 — Powered by <a href="https://aiot.woowtech.io/blog" target="_blank" style="color: var(--primary);">Woow Tech</a></p>
+    <p>Woow KNX Setup Guide v2.0.0 — Powered by <a href="https://aiot.woowtech.io/blog" target="_blank" style="color: var(--primary);">Woow Tech</a></p>
   </div>
 
   <script>
+    /* ==========================================================
+       Shared WebSocket Manager
+       ========================================================== */
+    const WS = {
+      socket: null,
+      msgId: 1,
+      pending: {},
+      authenticated: false,
+      _reconnectTimer: null,
+
+      connect() {
+        if (this.socket && this.socket.readyState <= 1) return;
+        const proto = location.protocol === "https:" ? "wss:" : "ws:";
+        this.socket = new WebSocket(proto + "//" + location.host + "/api/websocket");
+        this.socket.onmessage = (e) => this._onMessage(JSON.parse(e.data));
+        this.socket.onclose = () => this._onClose();
+        this.socket.onerror = () => {};
+      },
+
+      _onMessage(msg) {
+        if (msg.type === "auth_required") {
+          const token = getHAToken();
+          if (!token) {
+            this._setStatus(false);
+            return;
+          }
+          this.socket.send(JSON.stringify({ type: "auth", access_token: token }));
+        } else if (msg.type === "auth_ok") {
+          this.authenticated = true;
+          this._setStatus(true);
+          // Auto-load file list on connection
+          refreshFileList();
+        } else if (msg.type === "auth_invalid") {
+          this.authenticated = false;
+          this._setStatus(false);
+        } else if (msg.type === "result") {
+          const cb = this.pending[msg.id];
+          if (cb) {
+            delete this.pending[msg.id];
+            if (msg.success) {
+              cb.resolve(msg.result);
+            } else {
+              cb.reject(msg.error || { message: "Unknown error" });
+            }
+          }
+        }
+      },
+
+      _onClose() {
+        this.authenticated = false;
+        this._setStatus(false);
+        // Auto-reconnect after 5 seconds
+        clearTimeout(this._reconnectTimer);
+        this._reconnectTimer = setTimeout(() => this.connect(), 5000);
+      },
+
+      _setStatus(connected) {
+        const el = document.getElementById("wsStatus");
+        if (connected) {
+          el.className = "ws-badge connected";
+          el.textContent = "● 已連線";
+        } else {
+          el.className = "ws-badge disconnected";
+          el.textContent = "● 未連線";
+        }
+      },
+
+      send(payload) {
+        return new Promise((resolve, reject) => {
+          if (!this.socket || !this.authenticated) {
+            reject({ message: "WebSocket 未連線" });
+            return;
+          }
+          const id = this.msgId++;
+          this.pending[id] = { resolve, reject };
+          this.socket.send(JSON.stringify({ id, ...payload }));
+          // Timeout after 30 seconds
+          setTimeout(() => {
+            if (this.pending[id]) {
+              delete this.pending[id];
+              reject({ message: "請求逾時" });
+            }
+          }, 30000);
+        });
+      }
+    };
+
+    /* ==========================================================
+       Token Retrieval
+       ========================================================== */
+    function getHAToken() {
+      // Method 1: parent hassConnection
+      try {
+        if (window.parent && window.parent.hassConnection) {
+          return window.parent.hassConnection.options.auth.accessToken;
+        }
+      } catch (e) {}
+
+      // Method 2: own localStorage
+      try {
+        const stored = localStorage.getItem("hassTokens");
+        if (stored) return JSON.parse(stored).access_token;
+      } catch (e) {}
+
+      // Method 3: parent localStorage
+      try {
+        const ps = window.parent.localStorage.getItem("hassTokens");
+        if (ps) return JSON.parse(ps).access_token;
+      } catch (e) {}
+
+      return "";
+    }
+
+    /* ==========================================================
+       YAML Editor Logic
+       ========================================================== */
+    let currentFile = "";
+    let editorDirty = false;
+    let originalContent = "";
+    let editorFontSize = 14;
+
+    // --- File List ---
+    async function refreshFileList() {
+      const select = document.getElementById("fileSelect");
+      const status = document.getElementById("editorStatus");
+      try {
+        status.textContent = "正在載入檔案清單...";
+        const result = await WS.send({
+          type: "woow_knx/ws",
+          action: "list",
+          ext: "yaml",
+          depth: 10
+        });
+        const files = result.files || [];
+        select.innerHTML = '<option value="">-- 選擇檔案 --</option>';
+        files.forEach(function(f) {
+          const opt = document.createElement("option");
+          opt.value = f;
+          opt.textContent = f;
+          select.appendChild(opt);
+        });
+        status.textContent = "找到 " + files.length + " 個 YAML 檔案";
+        // Re-select current file if still in list
+        if (currentFile) {
+          for (var i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === currentFile) {
+              select.value = currentFile;
+              break;
+            }
+          }
+        }
+      } catch (err) {
+        status.textContent = "載入檔案清單失敗：" + (err.message || err);
+      }
+    }
+
+    // --- Load File ---
+    async function loadSelectedFile() {
+      const select = document.getElementById("fileSelect");
+      const textarea = document.getElementById("editorArea");
+      const status = document.getElementById("editorStatus");
+      const saveBtn = document.getElementById("saveBtn");
+      const path = select.value;
+
+      if (!path) {
+        textarea.value = "";
+        currentFile = "";
+        originalContent = "";
+        saveBtn.disabled = true;
+        editorDirty = false;
+        status.textContent = "準備就緒";
+        return;
+      }
+
+      // Warn about unsaved changes
+      if (editorDirty && currentFile) {
+        if (!confirm("目前的變更尚未儲存，確定要切換檔案嗎？")) {
+          select.value = currentFile;
+          return;
+        }
+      }
+
+      try {
+        status.textContent = "正在載入 " + path + "...";
+        const result = await WS.send({
+          type: "woow_knx/ws",
+          action: "load",
+          path: path
+        });
+        textarea.value = result.content;
+        originalContent = result.content;
+        currentFile = result.path || path;
+        editorDirty = false;
+        saveBtn.disabled = false;
+        status.textContent = "已載入：" + currentFile;
+        cacheState();
+      } catch (err) {
+        status.textContent = "載入失敗：" + (err.message || err);
+      }
+    }
+
+    // --- Save File ---
+    async function saveFile() {
+      const textarea = document.getElementById("editorArea");
+      const status = document.getElementById("editorStatus");
+      const saveBtn = document.getElementById("saveBtn");
+
+      if (!currentFile) {
+        status.textContent = "請先選擇或新增檔案";
+        return;
+      }
+
+      if (!confirm("確定要儲存 " + currentFile + " 嗎？")) return;
+
+      saveBtn.disabled = true;
+      status.textContent = "正在儲存 " + currentFile + "...";
+      status.style.color = "";
+
+      try {
+        await WS.send({
+          type: "woow_knx/ws",
+          action: "save",
+          path: currentFile,
+          content: textarea.value
+        });
+        originalContent = textarea.value;
+        editorDirty = false;
+        status.style.color = "var(--success)";
+        status.textContent = "✓ 已儲存：" + currentFile;
+        cacheState();
+        setTimeout(function() { status.style.color = ""; }, 4000);
+      } catch (err) {
+        status.style.color = "var(--danger)";
+        status.textContent = "儲存失敗：" + (err.message || err);
+        setTimeout(function() { status.style.color = ""; }, 5000);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    // --- New File ---
+    function newFile() {
+      var filename = prompt(
+        "請輸入新檔案名稱（相對於 HA 設定目錄）：",
+        "knx_config.yaml"
+      );
+      if (!filename) return;
+
+      // Sanitize
+      filename = filename.replace(/\.\./g, "").trim();
+      if (!filename.endsWith(".yaml") && !filename.endsWith(".yml")) {
+        filename += ".yaml";
+      }
+
+      var textarea = document.getElementById("editorArea");
+      var select = document.getElementById("fileSelect");
+      var status = document.getElementById("editorStatus");
+      var saveBtn = document.getElementById("saveBtn");
+
+      // Add to dropdown if not present
+      var exists = false;
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === filename) { exists = true; break; }
+      }
+      if (!exists) {
+        var opt = document.createElement("option");
+        opt.value = filename;
+        opt.textContent = filename;
+        select.appendChild(opt);
+      }
+      select.value = filename;
+      currentFile = filename;
+      textarea.value = "";
+      originalContent = "";
+      saveBtn.disabled = false;
+      editorDirty = true;
+      status.textContent = "新檔案：" + filename + "（尚未儲存）";
+      textarea.focus();
+    }
+
+    // --- Font Size ---
+    function changeFontSize(delta) {
+      editorFontSize = Math.max(10, Math.min(24, editorFontSize + delta));
+      document.getElementById("editorArea").style.fontSize = editorFontSize + "px";
+      try { localStorage.setItem("woow_knx_fontsize", editorFontSize); } catch(e) {}
+    }
+
+    function restoreFontSize() {
+      try {
+        var saved = localStorage.getItem("woow_knx_fontsize");
+        if (saved) {
+          editorFontSize = parseInt(saved, 10) || 14;
+          document.getElementById("editorArea").style.fontSize = editorFontSize + "px";
+        }
+      } catch(e) {}
+    }
+
+    // --- Dirty Tracking ---
+    document.addEventListener("DOMContentLoaded", function() {
+      var textarea = document.getElementById("editorArea");
+
+      textarea.addEventListener("input", function() {
+        editorDirty = (textarea.value !== originalContent);
+        cacheState();
+      });
+
+      // Tab key → 2 spaces
+      textarea.addEventListener("keydown", function(e) {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          var start = this.selectionStart;
+          var end = this.selectionEnd;
+          this.value = this.value.substring(0, start) + "  " + this.value.substring(end);
+          this.selectionStart = this.selectionEnd = start + 2;
+          editorDirty = true;
+          cacheState();
+        }
+      });
+
+      restoreFontSize();
+      restoreCache();
+      WS.connect();
+    });
+
+    // Ctrl+S / Cmd+S
+    document.addEventListener("keydown", function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+        e.preventDefault();
+        if (currentFile) saveFile();
+      }
+    });
+
+    // Warn before leaving with unsaved changes
+    window.addEventListener("beforeunload", function(e) {
+      if (editorDirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // --- LocalStorage Cache (crash recovery) ---
+    function cacheState() {
+      try {
+        localStorage.setItem("woow_knx_cache", JSON.stringify({
+          file: currentFile,
+          content: document.getElementById("editorArea").value,
+          dirty: editorDirty,
+          ts: Date.now()
+        }));
+      } catch(e) {}
+    }
+
+    function restoreCache() {
+      try {
+        var raw = localStorage.getItem("woow_knx_cache");
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        // Only restore if dirty and less than 1 hour old
+        if (data.dirty && data.content && (Date.now() - data.ts) < 3600000) {
+          document.getElementById("editorArea").value = data.content;
+          currentFile = data.file || "";
+          editorDirty = true;
+          document.getElementById("editorStatus").textContent =
+            "已恢復未儲存的編輯內容" + (data.file ? "：" + data.file : "");
+          document.getElementById("saveBtn").disabled = !currentFile;
+        }
+      } catch(e) {}
+    }
+
+    /* ==========================================================
+       Restart HA (uses shared WS connection)
+       ========================================================== */
     function toggleRestartBtn() {
-      const cb = document.getElementById("confirmRestart");
-      const btn = document.getElementById("restartBtn");
+      var cb = document.getElementById("confirmRestart");
+      var btn = document.getElementById("restartBtn");
       btn.disabled = !cb.checked;
     }
 
     async function restartHA() {
-      const btn = document.getElementById("restartBtn");
-      const status = document.getElementById("restartStatus");
-      const cb = document.getElementById("confirmRestart");
+      var btn = document.getElementById("restartBtn");
+      var status = document.getElementById("restartStatus");
+      var cb = document.getElementById("confirmRestart");
 
       btn.disabled = true;
       status.style.color = "var(--accent)";
       status.textContent = "正在發送重啟指令...";
 
       try {
-        // Access the parent HA instance
-        const hassUrl = window.location.origin;
-        const resp = await fetch(hassUrl + "/api/services/homeassistant/restart", {
+        // Try REST API first
+        var hassUrl = window.location.origin;
+        var resp = await fetch(hassUrl + "/api/services/homeassistant/restart", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + getHAToken(),
           },
         });
-
         if (resp.ok) {
           status.style.color = "var(--success)";
           status.textContent = "重啟指令已送出！Home Assistant 正在重新啟動中，請稍候約 1-3 分鐘...";
@@ -626,9 +1147,13 @@ knx:<br />
           throw new Error("HTTP " + resp.status);
         }
       } catch (err) {
-        // Fallback: try using HA WebSocket
+        // Fallback: use shared WebSocket
         try {
-          await restartViaWebSocket();
+          await WS.send({
+            type: "call_service",
+            domain: "homeassistant",
+            service: "restart"
+          });
           status.style.color = "var(--success)";
           status.textContent = "重啟指令已送出！Home Assistant 正在重新啟動中，請稍候約 1-3 分鐘...";
         } catch (e) {
@@ -637,80 +1162,6 @@ knx:<br />
           cb.checked = false;
         }
       }
-    }
-
-    function getHAToken() {
-      // Try to get the long-lived access token from HA
-      try {
-        // When loaded in an iframe in HA, we can try to access the parent
-        if (window.parent && window.parent.hassConnection) {
-          return window.parent.hassConnection.options.auth.accessToken;
-        }
-      } catch (e) {
-        // cross-origin blocked
-      }
-
-      // Try localStorage
-      try {
-        const stored = localStorage.getItem("hassTokens");
-        if (stored) {
-          const tokens = JSON.parse(stored);
-          return tokens.access_token;
-        }
-      } catch (e) {
-        // not available
-      }
-
-      // Try to get from parent HA tokens
-      try {
-        const parentStored = window.parent.localStorage.getItem("hassTokens");
-        if (parentStored) {
-          const tokens = JSON.parse(parentStored);
-          return tokens.access_token;
-        }
-      } catch (e) {
-        // cross-origin blocked
-      }
-
-      return "";
-    }
-
-    async function restartViaWebSocket() {
-      return new Promise((resolve, reject) => {
-        try {
-          const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-          const ws = new WebSocket(proto + "//" + window.location.host + "/api/websocket");
-          let msgId = 1;
-
-          ws.onopen = () => {};
-          ws.onmessage = (event) => {
-            const msg = JSON.parse(event.data);
-            if (msg.type === "auth_required") {
-              const token = getHAToken();
-              if (!token) {
-                ws.close();
-                reject(new Error("No auth token"));
-                return;
-              }
-              ws.send(JSON.stringify({ type: "auth", access_token: token }));
-            } else if (msg.type === "auth_ok") {
-              ws.send(JSON.stringify({ id: msgId++, type: "call_service", domain: "homeassistant", service: "restart" }));
-            } else if (msg.type === "result") {
-              ws.close();
-              if (msg.success) {
-                resolve();
-              } else {
-                reject(new Error(msg.error?.message || "Unknown error"));
-              }
-            }
-          };
-          ws.onerror = () => {
-            reject(new Error("WebSocket connection failed"));
-          };
-        } catch (e) {
-          reject(e);
-        }
-      });
     }
   </script>
 </body>
