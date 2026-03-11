@@ -7,7 +7,7 @@ from homeassistant.components import frontend
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN, PANEL_ICON, PANEL_TITLE, PANEL_URL
+from .const import DOMAIN, PANEL_ICON, PANEL_TITLE
 
 _LOGGER = logging.getLogger(__name__)
 
